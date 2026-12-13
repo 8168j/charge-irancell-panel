@@ -3,132 +3,351 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مدیریت شارژ ایرانسل</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل نمایشی همراه اول</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#111;color:#fff;font-family:tahoma,Arial}
-header{background:#ffcc00;color:#111;padding:22px;text-align:center;font-weight:bold;font-size:21px}
-main{max-width:520px;margin:25px auto;padding:16px}
-.card{background:#202020;border:1px solid #444;border-radius:14px;padding:18px;margin-bottom:16px}
-h3{color:#ffcc00;margin-top:0}
-input{width:100%;padding:13px;margin:7px 0;background:#111;border:1px solid #555;border-radius:8px;color:white}
-button{border:0;border-radius:8px;padding:12px 17px;background:#ffcc00;color:#111;font-weight:bold;cursor:pointer;margin:5px}
-button.secondary{background:#444;color:white}
-small{color:#bbb;line-height:2}
+body{
+ margin:0;background:#f1f5f9;color:#172b3a;
+ font-family:Tahoma,Arial,sans-serif
+}
+header{
+ background:linear-gradient(120deg,#00a6a6,#087b9b);
+ color:white;text-align:center;padding:25px 15px;
+ border-radius:0 0 25px 25px;
+ box-shadow:0 4px 15px #0002
+}
+.logo{
+ width:58px;height:58px;border:3px solid white;
+ border-radius:18px;margin:auto auto 10px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:27px;font-weight:bold
+}
+header h1{font-size:21px;margin:5px}
+header p{font-size:12px;margin:8px 0 0}
+.notice{
+ background:#fff5d8;color:#755500;
+ padding:11px;border-radius:10px;font-size:12px;
+ text-align:center;margin:15px 0
+}
+main{max-width:520px;margin:20px auto;padding:14px}
+.card{
+ background:white;border-radius:16px;padding:18px;
+ margin-bottom:15px;box-shadow:0 3px 14px #0000000c
+}
+h3{margin:0 0 15px;color:#008d98;font-size:17px}
+input{
+ display:block;width:100%;padding:14px;margin:9px 0;
+ border:1px solid #d5e0e5;border-radius:10px;
+ background:#f8fafc;font-family:inherit;font-size:14px;
+ outline:none
+}
+input:focus{border-color:#00a6a6}
+button{
+ border:0;border-radius:10px;padding:12px 17px;
+ background:#009da5;color:white;font-family:inherit;
+ font-weight:bold;cursor:pointer;margin:5px 2px
+}
+button:active{opacity:.8}
+button.gray{background:#526575}
+button.red{background:#d94b55}
+button.light{background:#e2f5f5;color:#007d85}
+button:disabled{opacity:.5;cursor:not-allowed}
+.full{width:100%;margin:8px 0}
+.item{
+ background:#f4f8fa;border:1px solid #e1eaee;
+ padding:13px;border-radius:12px;margin-top:10px
+}
+.item-title{font-weight:bold;overflow-wrap:anywhere}
+.status{font-size:12px;color:#087e6b;margin-top:7px}
+.status.off{color:#c04444}
+.actions{display:flex;flex-wrap:wrap;margin-top:8px}
+small{color:#657782;line-height:2}
 #panel{display:none}
-.item{background:#303030;padding:12px;border-radius:8px;margin:8px 0}
+#message{font-size:13px;color:#c04444;margin-top:10px}
+footer{text-align:center;color:#71818a;font-size:11px;padding:15px}
 </style>
 </head>
 <body>
-<header>⚡ شارژ ایرانسل رایگان | پنل مدیریت</header>
+
+<header>
+ <div class="logo">M</div>
+ <h1>مدیریت شارژ همراه اول</h1>
+ <p>پنل مدیریت نسخه نمایشی</p>
+</header>
+
 <main>
-<div class="card" id="login">
-<h3>ورود مدیر</h3>
-<input id="email" type="email" placeholder="ایمیل مدیر">
-<input id="password" type="password" placeholder="رمز عبور">
-<button onclick="login()">ورود</button>
-<p id="msg"></p>
+
+<div class="notice">
+ این برنامه غیررسمی و صرفاً نمایشی است؛ شارژ واقعی انجام نمی‌دهد.
 </div>
 
-<div id="panel">
-<div class="card">
-<h3>شماره مقصد نمایشی</h3>
-<input id="destination" placeholder="شماره نمایشی">
-<button onclick="saveDestination()">ذخیره شماره</button>
-</div>
+<section class="card" id="login">
+ <h3>ورود مدیر</h3>
+ <input id="email" type="email" placeholder="ایمیل مدیر">
+ <input id="password" type="password" placeholder="رمز عبور">
+ <button class="full" id="loginBtn">ورود به پنل</button>
+ <div id="message"></div>
+</section>
 
-<div class="card">
-<h3>مدیریت کدهای نمایشی</h3>
-<input id="code" placeholder="نام یا کد نمایشی">
-<button onclick="addCode()">افزودن کد</button>
-<div id="codes"></div>
-</div>
+<section id="panel">
 
-<div class="card">
-<button class="secondary" onclick="logout()">خروج از حساب</button>
-</div>
-</div>
+ <div class="card">
+  <h3>شماره مقصد نمایشی</h3>
+  <input id="destination" inputmode="numeric"
+   maxlength="11" placeholder="مثلاً 09123456789">
+  <button class="full" id="saveDestination">ذخیره شماره</button>
+  <small>این شماره فقط در شبیه‌سازی استفاده می‌شود.</small>
+ </div>
+
+ <div class="card">
+  <h3>افزودن کد نمایشی</h3>
+  <input id="code" maxlength="100"
+   placeholder="نام یا کد نمایشی را وارد کن">
+  <button class="full" id="addCode">افزودن کد</button>
+ </div>
+
+ <div class="card">
+  <h3>فهرست کدهای نمایشی</h3>
+  <div id="codes">
+   <small>در حال دریافت اطلاعات...</small>
+  </div>
+ </div>
+
+ <div class="card">
+  <button class="gray full" id="logout">خروج از حساب مدیر</button>
+ </div>
+
+</section>
+
 </main>
 
+<footer>
+ نسخه غیررسمی و آزمایشی
+</footer>
+
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}
-from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import {getDatabase,ref,set,get,remove}
-from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
-const firebaseConfig={
-apiKey:"AIzaSyB1QrmBl67wKnhmhcuPd1IsdV7Hxr2ydok",
-authDomain:"charge-irancell-90595.firebaseapp.com",
-databaseURL:"https://charge-irancell-90595-default-rtdb.firebaseio.com",
-projectId:"charge-irancell-90595",
-storageBucket:"charge-irancell-90595.firebasestorage.app",
-messagingSenderId:"309788530551",
-appId:"1:309788530551:web:7fbf6d96cca9569d03b372"
+import {
+ getAuth, signInWithEmailAndPassword,
+ onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+ getDatabase, ref, set, get, remove, update
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyB1QrmBl67wKnhmhcuPd1IsdV7Hxr2ydok",
+ authDomain: "charge-irancell-90595.firebaseapp.com",
+ databaseURL: "https://charge-irancell-90595-default-rtdb.firebaseio.com",
+ projectId: "charge-irancell-90595",
+ storageBucket: "charge-irancell-90595.firebasestorage.app",
+ messagingSenderId: "309788530551",
+ appId: "1:309788530551:web:7fbf6d96cca9569d03b372"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getDatabase(app);
-const $=id=>document.getElementById(id);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
 
-window.login=async()=>{
-try{
-await signInWithEmailAndPassword(auth,$("email").value,$("password").value);
-$("msg").textContent="";
-}catch(e){$("msg").textContent="ورود ناموفق بود؛ ایمیل و رمز را بررسی کن."}
-};
+const $ = id => document.getElementById(id);
+let currentCodes = {};
 
-onAuthStateChanged(auth,async user=>{
-$("login").style.display=user?"none":"block";
-$("panel").style.display=user?"block":"none";
-if(user){
-const s=await get(ref(db,"settings/destination"));
-$("destination").value=s.val()||"";
-loadCodes();
+function showError(message){
+ $("message").textContent = message;
 }
+
+$("loginBtn").addEventListener("click", async()=>{
+ const email = $("email").value.trim();
+ const password = $("password").value;
+
+ if(!email || !password){
+  showError("ایمیل و رمز عبور را وارد کن.");
+  return;
+ }
+
+ $("loginBtn").disabled = true;
+ showError("");
+
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(error){
+  showError("ورود ناموفق بود. اطلاعات ورود را بررسی کن.");
+ }finally{
+  $("loginBtn").disabled = false;
+ }
 });
 
-window.logout=()=>signOut(auth);
+onAuthStateChanged(auth, async user=>{
+ $("login").style.display = user ? "none" : "block";
+ $("panel").style.display = user ? "block" : "none";
 
-window.saveDestination=async()=>{
-const v=$("destination").value.trim();
-if(!/^09\d{9}$/.test(v)){alert("شماره نمایشی معتبر وارد کن.");return}
-await set(ref(db,"settings/destination"),v);
-alert("شماره نمایشی ذخیره شد.");
-};
+ if(user){
+  try{
+   await loadDestination();
+   await loadCodes();
+  }catch(error){
+   alert("دریافت اطلاعات ناموفق بود. قوانین دیتابیس را بررسی کن.");
+  }
+ }
+});
+
+async function loadDestination(){
+ const snapshot = await get(ref(db,"settings/destination"));
+ $("destination").value = snapshot.val() || "";
+}
+
+$("saveDestination").addEventListener("click",async()=>{
+ const number = $("destination").value.trim();
+
+ if(!/^09\d{9}$/.test(number)){
+  alert("شماره باید ۱۱ رقم و با 09 شروع شود.");
+  return;
+ }
+
+ try{
+  await set(ref(db,"settings/destination"),number);
+  alert("شماره نمایشی ذخیره شد.");
+ }catch(error){
+  alert("ذخیره انجام نشد. دسترسی دیتابیس را بررسی کن.");
+ }
+});
+
+$("addCode").addEventListener("click",async()=>{
+ const value = $("code").value.trim();
+
+ if(!value){
+  alert("یک کد نمایشی وارد کن.");
+  return;
+ }
+
+ if(value.length > 100){
+  alert("متن کد بیش از حد طولانی است.");
+  return;
+ }
+
+ const key = crypto.randomUUID
+  ? crypto.randomUUID()
+  : Date.now().toString(36)+Math.random().toString(36).slice(2);
+
+ try{
+  await set(ref(db,"demoCodes/"+key),{
+   value:value,
+   enabled:true
+  });
+
+  $("code").value = "";
+  await loadCodes();
+  alert("کد نمایشی اضافه شد.");
+ }catch(error){
+  alert("افزودن کد ناموفق بود.");
+ }
+});
 
 async function loadCodes(){
-const s=await get(ref(db,"demoCodes"));
-const data=s.val()||{};
-$("codes").innerHTML="";
-Object.entries(data).forEach(([key,value])=>{
-const div=document.createElement("div");
-div.className="item";
-const title=document.createElement("b");
-title.textContent=value;
-const del=document.createElement("button");
-del.textContent="حذف";
-del.onclick=()=>deleteCode(key);
-div.append(title,del);
-$("codes").append(div);
-});
+ const snapshot = await get(ref(db,"demoCodes"));
+ currentCodes = snapshot.val() || {};
+ renderCodes();
 }
 
-window.addCode=async()=>{
-const v=$("code").value.trim();
-if(!v)return;
-const key=crypto.randomUUID();
-await set(ref(db,"demoCodes/"+key),v);
-$("code").value="";
-loadCodes();
-};
+function renderCodes(){
+ const container = $("codes");
+ container.replaceChildren();
 
-window.deleteCode=async key=>{
-await remove(ref(db,"demoCodes/"+key));
-loadCodes();
-};
+ const entries = Object.entries(currentCodes);
+
+ if(entries.length === 0){
+  const empty = document.createElement("small");
+  empty.textContent = "هنوز کدی اضافه نشده است.";
+  container.append(empty);
+  return;
+ }
+
+ entries.forEach(([key,item])=>{
+  const value = typeof item === "string" ? item : item.value;
+  const enabled = typeof item === "string"
+   ? true : item.enabled !== false;
+
+  const box = document.createElement("div");
+  box.className = "item";
+
+  const title = document.createElement("div");
+  title.className = "item-title";
+  title.textContent = value || "بدون عنوان";
+
+  const status = document.createElement("div");
+  status.className = enabled ? "status" : "status off";
+  status.textContent = enabled ? "فعال" : "غیرفعال";
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+
+  const edit = document.createElement("button");
+  edit.className = "light";
+  edit.textContent = "ویرایش";
+  edit.addEventListener("click",()=>editCode(key,value));
+
+  const toggle = document.createElement("button");
+  toggle.className = "gray";
+  toggle.textContent = enabled ? "غیرفعال کردن" : "فعال کردن";
+  toggle.addEventListener("click",()=>toggleCode(key,value,enabled));
+
+  const del = document.createElement("button");
+  del.className = "red";
+  del.textContent = "حذف";
+  del.addEventListener("click",()=>deleteCode(key));
+
+  actions.append(edit,toggle,del);
+  box.append(title,status,actions);
+  container.append(box);
+ });
+}
+
+async function editCode(key,oldValue){
+ const value = prompt("متن جدید کد نمایشی:",oldValue);
+ if(value === null || !value.trim()) return;
+
+ try{
+  const old = currentCodes[key];
+  await set(ref(db,"demoCodes/"+key),{
+   value:value.trim(),
+   enabled:typeof old === "string" ? true : old.enabled !== false
+  });
+  await loadCodes();
+ }catch(error){
+  alert("ویرایش انجام نشد.");
+ }
+}
+
+async function toggleCode(key,value,enabled){
+ try{
+  await set(ref(db,"demoCodes/"+key),{
+   value:value,
+   enabled:!enabled
+  });
+  await loadCodes();
+ }catch(error){
+  alert("تغییر وضعیت انجام نشد.");
+ }
+}
+
+async function deleteCode(key){
+ if(!confirm("این کد نمایشی حذف شود؟")) return;
+
+ try{
+  await remove(ref(db,"demoCodes/"+key));
+  await loadCodes();
+ }catch(error){
+  alert("حذف انجام نشد.");
+ }
+}
+
+$("logout").addEventListener("click",async()=>{
+ await signOut(auth);
+});
 </script>
 </body>
 </html>
