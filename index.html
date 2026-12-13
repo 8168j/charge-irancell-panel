@@ -4,66 +4,100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#009cae">
 <title>شارژ همراه اول</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial;background:#f1f8fa;color:#153c50}
-header{background:#009cae;color:white;padding:22px;text-align:center}
-.logo{font-size:28px;font-weight:bold}
-main{max-width:430px;margin:35px auto;padding:18px}
-.card{background:white;padding:25px;border-radius:20px;box-shadow:0 5px 25px #0001}
+body{
+ margin:0;font-family:Tahoma,Arial;
+ background:#eff8fa;color:#183b4b
+}
+header{
+ background:#009cae;color:white;
+ text-align:center;padding:25px
+}
+.logo{font-size:30px;font-weight:bold}
+main{max-width:440px;margin:30px auto;padding:15px}
+.card{
+ background:white;padding:24px;border-radius:20px;
+ box-shadow:0 5px 25px #0001
+}
 h2{text-align:center;color:#008b9c}
 p{text-align:center;line-height:2}
-input,button{width:100%;padding:15px;margin-top:13px;border-radius:12px;font-size:16px}
-input{border:1px solid #b9d5dc}
-button{border:0;background:#009cae;color:white;font-weight:bold}
-button.secondary{background:#e4f4f6;color:#087e8d}
-button:disabled{opacity:.5}
-.notice{font-size:12px;color:#667d86;margin-top:22px}
-#result{display:none;background:#e5f7f4;padding:15px;border-radius:12px;margin-top:18px;text-align:center;line-height:2}
+input{
+ width:100%;padding:15px;border:1px solid #b9d5dc;
+ border-radius:12px;font-size:16px;margin-top:12px
+}
+button{
+ width:100%;padding:15px;margin-top:13px;
+ border:0;border-radius:12px;background:#009cae;
+ color:white;font-size:16px;font-weight:bold
+}
+.secondary{background:#e4f4f6;color:#087e8d}
+#result{
+ display:none;background:#e5f7f4;padding:15px;
+ border-radius:12px;margin-top:18px;text-align:center;
+ line-height:2;overflow-wrap:anywhere
+}
+.notice{font-size:12px;color:#657d86;line-height:2;margin-top:20px}
+footer{text-align:center;color:#71858c;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">همراه اول</div>
  <div>سامانه نمایشی هدیه شارژ</div>
 </header>
+
 <main>
  <div class="card">
   <h2>دریافت هدیه شارژ</h2>
-  <p>شماره موبایل خودت را وارد کن یا با انتخاب شماره، آن را ثبت کن.</p>
+  <p>برای دریافت هدیه نمایشی، شماره موبایل خود را وارد یا از مخاطبین انتخاب کنید.</p>
 
   <input id="phone" type="tel" maxlength="11"
   placeholder="مثلاً 09123456789">
 
   <button class="secondary" onclick="chooseNumber()">
-  انتخاب شماره از مخاطبین
+   انتخاب شماره از مخاطبین
   </button>
 
-  <button onclick="receiveGift()">دریافت هدیه</button>
+  <button onclick="receiveGift()">
+   دریافت هدیه
+  </button>
 
   <div id="result"></div>
 
   <div class="notice">
-  این برنامه غیررسمی و صرفاً نمایشی است. شارژ واقعی انجام نمی‌دهد.
-  شماره فقط در همین صفحه برای نمایش استفاده می‌شود.
+   این برنامه مستقل و غیررسمی است و به سامانه همراه اول متصل نیست.
+   شارژ واقعی انجام نمی‌دهد. انتخاب شماره فقط با اقدام خود کاربر انجام می‌شود.
   </div>
  </div>
 </main>
 
+<footer>نسخه آزمایشی برنامه</footer>
+
 <script>
 async function chooseNumber(){
-  if(!("contacts" in navigator) || !navigator.contacts?.select){
-    alert("انتخاب مستقیم شماره در این گوشی یا مرورگر پشتیبانی نمی‌شود. شماره را دستی وارد کن.");
-    return;
-  }
-  try{
-    const contacts=await navigator.contacts.select(["tel"],{multiple:false});
-    if(contacts.length && contacts[0].tel?.length){
-      document.getElementById("phone").value=
-        contacts[0].tel[0].replace(/[^\d+]/g,"");
-    }
-  }catch(e){}
+ if(!("contacts" in navigator) ||
+    !navigator.contacts?.select){
+   alert("انتخاب مخاطب در این مرورگر پشتیبانی نمی‌شود. شماره را دستی وارد کنید.");
+   return;
+ }
+
+ try{
+   const contacts=await navigator.contacts.select(
+     ["tel"],
+     {multiple:false}
+   );
+
+   if(contacts.length && contacts[0].tel?.length){
+     document.getElementById("phone").value=
+       contacts[0].tel[0].replace(/[^\d+]/g,"");
+   }
+ }catch(error){
+   alert("انتخاب مخاطب لغو شد یا اجازه داده نشد.");
+ }
 }
 
 function receiveGift(){
@@ -71,15 +105,16 @@ function receiveGift(){
  const result=document.getElementById("result");
 
  if(!/^09\d{9}$/.test(phone)){
-   alert("شماره موبایل معتبر وارد کن.");
+   alert("لطفاً شماره موبایل معتبر وارد کنید.");
    return;
  }
 
  result.style.display="block";
- result.innerHTML=
- "درخواست نمایشی ثبت شد.<br>شماره: "+phone+
- "<br>این نسخه هنوز به سامانه رسمی شارژ متصل نیست.";
+ result.textContent=
+ "درخواست نمایشی ثبت شد. شماره انتخاب‌شده: "+phone+
+ " | این نسخه هنوز به سامانه رسمی شارژ متصل نیست.";
 }
 </script>
+
 </body>
 </html>
