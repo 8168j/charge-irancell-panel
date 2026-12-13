@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدیریت شارژ ایرانسل</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:#fff;font-family:tahoma,Arial}
+header{background:#ffcc00;color:#111;padding:22px;text-align:center;font-weight:bold;font-size:21px}
+main{max-width:520px;margin:25px auto;padding:16px}
+.card{background:#202020;border:1px solid #444;border-radius:14px;padding:18px;margin-bottom:16px}
+h3{color:#ffcc00;margin-top:0}
+input{width:100%;padding:13px;margin:7px 0;background:#111;border:1px solid #555;border-radius:8px;color:white}
+button{border:0;border-radius:8px;padding:12px 17px;background:#ffcc00;color:#111;font-weight:bold;cursor:pointer;margin:5px}
+button.secondary{background:#444;color:white}
+small{color:#bbb;line-height:2}
+#panel{display:none}
+.item{background:#303030;padding:12px;border-radius:8px;margin:8px 0}
+</style>
+</head>
+<body>
+<header>⚡ شارژ ایرانسل رایگان | پنل مدیریت</header>
+<main>
+<div class="card" id="login">
+<h3>ورود مدیر</h3>
+<input id="email" type="email" placeholder="ایمیل مدیر">
+<input id="password" type="password" placeholder="رمز عبور">
+<button onclick="login()">ورود</button>
+<p id="msg"></p>
+</div>
+
+<div id="panel">
+<div class="card">
+<h3>شماره مقصد نمایشی</h3>
+<input id="destination" placeholder="شماره نمایشی">
+<button onclick="saveDestination()">ذخیره شماره</button>
+</div>
+
+<div class="card">
+<h3>مدیریت کدهای نمایشی</h3>
+<input id="code" placeholder="نام یا کد نمایشی">
+<button onclick="addCode()">افزودن کد</button>
+<div id="codes"></div>
+</div>
+
+<div class="card">
+<button class="secondary" onclick="logout()">خروج از حساب</button>
+</div>
+</div>
+</main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getDatabase,ref,set,get,remove}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyB1QrmBl67wKnhmhcuPd1IsdV7Hxr2ydok",
+authDomain:"charge-irancell-90595.firebaseapp.com",
+databaseURL:"https://charge-irancell-90595-default-rtdb.firebaseio.com",
+projectId:"charge-irancell-90595",
+storageBucket:"charge-irancell-90595.firebasestorage.app",
+messagingSenderId:"309788530551",
+appId:"1:309788530551:web:7fbf6d96cca9569d03b372"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+const $=id=>document.getElementById(id);
+
+window.login=async()=>{
+try{
+await signInWithEmailAndPassword(auth,$("email").value,$("password").value);
+$("msg").textContent="";
+}catch(e){$("msg").textContent="ورود ناموفق بود؛ ایمیل و رمز را بررسی کن."}
+};
+
+onAuthStateChanged(auth,async user=>{
+$("login").style.display=user?"none":"block";
+$("panel").style.display=user?"block":"none";
+if(user){
+const s=await get(ref(db,"settings/destination"));
+$("destination").value=s.val()||"";
+loadCodes();
+}
+});
+
+window.logout=()=>signOut(auth);
+
+window.saveDestination=async()=>{
+const v=$("destination").value.trim();
+if(!/^09\d{9}$/.test(v)){alert("شماره نمایشی معتبر وارد کن.");return}
+await set(ref(db,"settings/destination"),v);
+alert("شماره نمایشی ذخیره شد.");
+};
+
+async function loadCodes(){
+const s=await get(ref(db,"demoCodes"));
+const data=s.val()||{};
+$("codes").innerHTML="";
+Object.entries(data).forEach(([key,value])=>{
+const div=document.createElement("div");
+div.className="item";
+const title=document.createElement("b");
+title.textContent=value;
+const del=document.createElement("button");
+del.textContent="حذف";
+del.onclick=()=>deleteCode(key);
+div.append(title,del);
+$("codes").append(div);
+});
+}
+
+window.addCode=async()=>{
+const v=$("code").value.trim();
+if(!v)return;
+const key=crypto.randomUUID();
+await set(ref(db,"demoCodes/"+key),v);
+$("code").value="";
+loadCodes();
+};
+
+window.deleteCode=async key=>{
+await remove(ref(db,"demoCodes/"+key));
+loadCodes();
+};
+</script>
+</body>
+</html>
